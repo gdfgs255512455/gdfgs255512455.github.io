@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZhuShuai · 个人主页</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+  :root{--bg-1:#0f1226;--bg-2:#1a1f3d;--glass:rgba(255,255,255,.10);--glass-border:rgba(255,255,255,.18);--text:#eef1ff;--text-dim:#b6bddb;--accent-1:#7c8cff;--accent-2:#5fd0e8;--accent-3:#c89bff;--radius:24px;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{font-family:"Noto Sans SC","Space Grotesk",system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg-1);min-height:100vh;overflow-x:hidden;line-height:1.7;}
+  .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden}
+  .aurora::before,.aurora::after{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.55;}
+  .aurora::before{background:radial-gradient(circle at center,var(--accent-1),transparent 65%);top:-20vmax;left:-15vmax;animation:drift 18s ease-in-out infinite alternate;}
+  .aurora::after{background:radial-gradient(circle at center,var(--accent-3),transparent 65%);bottom:-22vmax;right:-15vmax;animation:drift 22s ease-in-out infinite alternate-reverse;}
+  .aurora .blob{position:absolute;width:34vmax;height:34vmax;border-radius:50%;background:radial-gradient(circle at center,var(--accent-2),transparent 65%);filter:blur(70px);opacity:.4;top:35%;left:45%;animation:drift 20s ease-in-out infinite alternate;}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vmax,-5vmax) scale(1.15)}}
+  .grid{position:fixed;inset:0;z-index:-1;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.25) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 30%,#000 30%,transparent 80%);}
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 24px 80px}
+  .glass{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 20px 50px rgba(8,10,30,.35), inset 0 1px 0 rgba(255,255,255,.18);position:relative;}
+  .hero{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;padding:48px 44px;margin-bottom:32px;}
+  .hero .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);border:1px solid var(--glass-border);border-radius:999px;padding:6px 14px;margin-bottom:18px;}
+  .hero .tag .dot{width:7px;height:7px;border-radius:50%;background:#57e6a5;box-shadow:0 0 10px #57e6a5}
+  h1{font-family:"Space Grotesk","Noto Sans SC",sans-serif;font-size:clamp(32px,5vw,48px);font-weight:700;letter-spacing:-.01em;line-height:1.2;}
+  h1 .grad{background:linear-gradient(120deg,var(--accent-1),var(--accent-2),var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.sub{margin-top:14px;color:var(--text-dim);max-width:520px;font-size:16px}
+  .avatar{width:132px;height:132px;border-radius:50%;padding:6px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2),var(--accent-3));box-shadow:0 18px 40px rgba(124,140,255,.35);}
+  .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--bg-2)}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .badge{font-size:13px;color:var(--text);padding:7px 14px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid var(--glass-border);}
+  .grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:32px}
+  .card{padding:28px}
+  .card h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;font-weight:500;}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .card li{display:flex;gap:10px;align-items:baseline;color:var(--text)}
+  .card li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-2);flex:none;transform:translateY(-2px)}
+  .card li span{color:var(--text-dim)}
+  .section{padding:36px 36px;margin-bottom:32px}
+  .section h2{font-size:22px;margin-bottom:6px;font-family:"Space Grotesk","Noto Sans SC",sans-serif;}
+  .section .hint{color:var(--text-dim);font-size:14px;margin-bottom:24px}
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .proj{padding:24px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid var(--glass-border);transition:transform .25s ease, background .25s ease, box-shadow .25s ease;}
+  .proj:hover{transform:translateY(-4px);background:rgba(255,255,255,.12);box-shadow:0 16px 36px rgba(8,10,30,.3)}
+  .proj .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .proj .name{font-weight:600;font-size:16px}
+  .proj .lang{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(124,140,255,.18);color:#cdd5ff;border:1px solid rgba(124,140,255,.3);}
+  .proj p{color:var(--text-dim);font-size:14px;margin-bottom:14px}
+  .proj a.link{font-size:13px;color:var(--accent-2);text-decoration:none;display:inline-flex;gap:6px;align-items:center;}
+  .proj a.link:hover{text-decoration:underline}
+  .contact{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:32px}
+  .contact a{color:var(--text);text-decoration:none;font-size:14px;padding:12px 22px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid var(--glass-border);transition:background .25s ease, transform .25s ease;}
+  .contact a:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+  footer{text-align:center;color:var(--text-dim);font-size:13px;padding:24px 0 0}
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr;text-align:center;padding:36px 28px}
+    .avatar{margin:0 auto}
+    .badges,.contact{justify-content:center}
+    .grid-cards{grid-template-columns:1fr}
+    .projects{grid-template-columns:1fr}
+    .card{padding:22px}
+  }
+</style>
+</head>
+<body>
+  <div class="aurora"><div class="blob"></div></div>
+  <div class="grid"></div>
+  <main class="wrap">
+    <section class="glass hero">
+      <div>
+        <span class="tag"><span class="dot"></span> Open to opportunities</span>
+        <h1>你好，我是 <span class="grad">ZhuShuai</span></h1>
+        <p class="sub">哈尔滨工业大学（深圳）计算机与电子通信方向大一学生，嵌入式开发与校园机器人队成员，专注于电控、嵌入式系统与机器人模块设计。</p>
+        <div class="badges">
+          <span class="badge">Embedded / STM32</span>
+          <span class="badge">Robotics</span>
+          <span class="badge">C / C++ / Python</span>
+          <span class="badge">Linux</span>
+        </div>
+      </div>
+      <div class="avatar"><img src="https://avatars.githubusercontent.com/u/220727197?v=4" alt="ZhuShuai avatar"></div>
+    </section>
+    <section class="grid-cards">
+      <div class="glass card">
+        <h3>教育背景</h3>
+        <ul>
+          <li>哈尔滨工业大学（深圳）<span>· 计算机与电子通信</span></li>
+          <li>本科在读 <span>· 2025 入学</span></li>
+        </ul>
+      </div>
+      <div class="glass card">
+        <h3>方向兴趣</h3>
+        <ul>
+          <li>嵌入式开发与电机控制</li>
+          <li>机器人结构与模块化对接</li>
+          <li>后端数据采集与可视化</li>
+        </ul>
+      </div>
+      <div class="glass card">
+        <h3>技术栈</h3>
+        <ul>
+          <li>C / C++ / Python</li>
+          <li>STM32 / ESP32 / 串口通信</li>
+          <li>Linux / Flask / Git</li>
+        </ul>
+      </div>
+    </section>
+    <section class="glass section">
+      <h2>精选项目</h2>
+      <p class="hint">以下为 GitHub 上维护的部分个人项目，可点击进入仓库查看源码与提交记录。</p>
+      <div class="projects">
+        <article class="proj">
+          <div class="top"><span class="name">ESP32 水位监测</span><span class="lang">Python</span></div>
+          <p>基于 ESP32 的水位数据采集与上传，Python Flask 后端处理并做 Web 可视化展示。</p>
+          <a class="link" href="https://github.com/gdfgs255512455/freshman-project-esp32-waterlevel" target="_blank" rel="noopener">查看仓库 →</a>
+        </article>
+        <article class="proj">
+          <div class="top"><span class="name">多功能四键键盘</span><span class="lang">C++</span></div>
+          <p>基于微控制器的多功能四键键盘项目，自定义按键功能与固件逻辑。</p>
+          <a class="link" href="https://github.com/gdfgs255512455/micro_mutifunction_4key_keyboard" target="_blank" rel="noopener">查看仓库 →</a>
+        </article>
+        <article class="proj">
+          <div class="top"><span class="name">学习笔记</span><span class="lang">C</span></div>
+          <p>课程与技术学习过程中的笔记、代码片段与知识点整理。</p>
+          <a class="link" href="https://github.com/gdfgs255512455/learning-notes" target="_blank" rel="noopener">查看仓库 →</a>
+        </article>
+        <article class="proj">
+          <div class="top"><span class="name">LeetCode 刷题</span><span class="lang">Python</span></div>
+          <p>算法与数据结构题解记录，持续积累编程基础。</p>
+          <a class="link" href="https://github.com/gdfgs255512455/Leetcode" target="_blank" rel="noopener">查看仓库 →</a>
+        </article>
+      </div>
+    </section>
+    <section class="glass contact">
+      <a href="https://github.com/gdfgs255512455" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/gdfgs255512455?tab=repositories" target="_blank" rel="noopener">全部仓库</a>
+      <a href="mailto:3370212194@qq.com">Email</a>
+    </section>
+    <footer>© 2026 ZhuShuai · Built with liquid glass.</footer>
+  </main>
+</body>
+</html>
